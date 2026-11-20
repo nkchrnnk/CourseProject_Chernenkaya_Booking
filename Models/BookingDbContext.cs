@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,15 +29,50 @@ public partial class BookingDbContext : DbContext
 
     public virtual DbSet<Payment> Payments { get; set; }
 
+    public virtual DbSet<Review> Reviews { get; set; }
+
     public virtual DbSet<Room> Rooms { get; set; }
 
     public virtual DbSet<Service> Services { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
+    /// <summary>
+    /// Конфигурирует параметры подключения к базе данных MS SQL Server.
+    /// </summary>
+    /// <param name="optionsBuilder">Построитель параметров конфигурации контекста.</param>
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=.;Database=DB_Chernenkaya_Booking;Trusted_Connection=True;TrustServerCertificate=True;");
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer(GetConnectionString());
+        }
+    }
+
+    private static string GetConnectionString()
+    {
+        var env = Environment.GetEnvironmentVariable("BOOKING_CONNECTION_STRING");
+        if (!string.IsNullOrWhiteSpace(env))
+        {
+            return env;
+        }
+
+        try
+        {
+            using var tcp = new System.Net.Sockets.TcpClient();
+            var ar = tcp.BeginConnect("127.0.0.1", 1433, null, null);
+            if (ar.AsyncWaitHandle.WaitOne(300))
+            {
+                tcp.EndConnect(ar);
+                return "Server=127.0.0.1,1433;Database=DB_Chernenkaya_Booking;User Id=sa;Password=YourStrong@Passw0rd!;TrustServerCertificate=True;";
+            }
+        }
+        catch
+        {
+        }
+
+        return "Server=.;Database=DB_Chernenkaya_Booking;Trusted_Connection=True;TrustServerCertificate=True;";
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -54,8 +89,11 @@ public partial class BookingDbContext : DbContext
             entity.Property(e => e.Name).HasMaxLength(150);
             entity.Property(e => e.Photo).HasMaxLength(255);
             entity.Property(e => e.PricePerNight).HasColumnType("decimal(10, 2)");
-            entity.Property(e => e.Rating).HasColumnType("decimal(2, 1)");
             entity.Property(e => e.TypeId).HasColumnName("TypeID");
+
+            entity.Ignore(e => e.Rating);
+            entity.Ignore(e => e.ReviewsCount);
+            entity.Ignore(e => e.RatingDisplay);
 
             entity.HasOne(d => d.City).WithMany(p => p.Accommodations)
                 .HasForeignKey(d => d.CityId)
@@ -160,6 +198,27 @@ public partial class BookingDbContext : DbContext
             entity.HasOne(d => d.Booking).WithMany(p => p.Payments)
                 .HasForeignKey(d => d.BookingId)
                 .HasConstraintName("FK_Payment_Booking");
+        });
+
+        modelBuilder.Entity<Review>(entity =>
+        {
+            entity.HasKey(e => e.ReviewId);
+
+            entity.ToTable("Review");
+
+            entity.Property(e => e.ReviewId).HasColumnName("ReviewID");
+            entity.Property(e => e.AccommodationId).HasColumnName("AccommodationID");
+            entity.Property(e => e.UserId).HasColumnName("UserID");
+            entity.Property(e => e.Comment).HasMaxLength(1000);
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysdatetime())");
+
+            entity.HasOne(d => d.Accommodation).WithMany(p => p.Reviews)
+                .HasForeignKey(d => d.AccommodationId)
+                .HasConstraintName("FK_Review_Accommodation");
+
+            entity.HasOne(d => d.User).WithMany(p => p.Reviews)
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("FK_Review_Users");
         });
 
         modelBuilder.Entity<Room>(entity =>

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 
 namespace UP01_Chernenkaya_Book.Models;
 
@@ -21,8 +23,6 @@ public partial class Accommodation
 
     public decimal PricePerNight { get; set; }
 
-    public decimal? Rating { get; set; }
-
     public string? Description { get; set; }
 
     public string? Photo { get; set; }
@@ -31,5 +31,29 @@ public partial class Accommodation
 
     public virtual ICollection<Room> RoomsNavigation { get; set; } = new List<Room>();
 
+    public virtual ICollection<Review> Reviews { get; set; } = new List<Review>();
+
     public virtual AccommodationType Type { get; set; } = null!;
+
+    /// <summary>
+    /// Средняя оценка объекта размещения, вычисляемая автоматически на основе отзывов клиентов.
+    /// </summary>
+    [NotMapped]
+    public decimal? Rating => Reviews != null && Reviews.Count > 0
+        ? Math.Round((decimal)Reviews.Average(r => r.Rating), 1)
+        : null;
+
+    /// <summary>
+    /// Количество отзывов об объекте размещения.
+    /// </summary>
+    [NotMapped]
+    public int ReviewsCount => Reviews?.Count ?? 0;
+
+    /// <summary>
+    /// Форматированное строковое представление рейтинга и количества отзывов.
+    /// </summary>
+    [NotMapped]
+    public string RatingDisplay => ReviewsCount > 0
+        ? $"★ {Rating:F1} ({ReviewsCount})"
+        : "Нет отзывов";
 }
