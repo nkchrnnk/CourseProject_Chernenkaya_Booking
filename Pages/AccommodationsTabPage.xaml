@@ -63,7 +63,7 @@
                 <DataGridTextColumn Header="Номеров" Binding="{Binding Rooms}" Width="80" />
                 <DataGridTextColumn Header="Мест" Binding="{Binding Capacity}" Width="70" />
                 <DataGridTextColumn Header="Цена/ночь" Binding="{Binding PricePerNight, StringFormat='{}{0:N0} ₽'}" Width="100" />
-                <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating, StringFormat='⭐ {0:F1}'}" Width="85" />
+                <DataGridTextColumn Header="Рейтинг (по отзывам)" Binding="{Binding RatingDisplay}" Width="140" />
 
                 <DataGridTemplateColumn Header="Действия" Width="180">
                     <DataGridTemplateColumn.CellTemplate>

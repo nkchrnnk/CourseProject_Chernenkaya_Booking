@@ -35,6 +35,7 @@ public partial class AccommodationsTabPage : Page
             _accommodations = db.Accommodations
                 .Include(a => a.City)
                 .Include(a => a.Type)
+                .Include(a => a.Reviews)
                 .OrderBy(a => a.Name)
                 .ToList();
 

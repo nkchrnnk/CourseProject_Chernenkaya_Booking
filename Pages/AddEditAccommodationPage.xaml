@@ -60,11 +60,9 @@
                     <Grid Margin="0,0,0,10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="12" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="10" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="12" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
@@ -85,13 +83,11 @@
                                        Foreground="{DynamicResource TextColor}" Margin="0,0,0,4" />
                             <TextBox x:Name="TxtPrice" Height="34" ToolTip="Базовая цена за 1 ночь" />
                         </StackPanel>
-
-                        <StackPanel Grid.Column="6">
-                            <TextBlock Text="Рейтинг:" FontWeight="SemiBold" 
-                                       Foreground="{DynamicResource TextColor}" Margin="0,0,0,4" />
-                            <TextBox x:Name="TxtRating" Height="34" ToolTip="Оценка от 1.0 до 5.0" />
-                        </StackPanel>
                     </Grid>
+
+                    <TextBlock Text="ⓘ Рейтинг объекта рассчитывается автоматически на основе отзывов клиентов." 
+                               FontSize="11.5" FontStyle="Italic" Foreground="{DynamicResource MutedTextColor}" 
+                               Margin="0,0,0,10" TextWrapping="Wrap" />
 
                     <TextBlock Text="Подробное описание:" FontWeight="SemiBold" 
                                Foreground="{DynamicResource TextColor}" Margin="0,0,0,4" />

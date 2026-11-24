@@ -35,7 +35,6 @@ public partial class AddEditAccommodationPage : Page
             TxtRooms.Text = _currentAccommodation.Rooms.ToString();
             TxtCapacity.Text = _currentAccommodation.Capacity.ToString();
             TxtPrice.Text = _currentAccommodation.PricePerNight.ToString("F0");
-            TxtRating.Text = _currentAccommodation.Rating?.ToString(CultureInfo.InvariantCulture) ?? "4.5";
             TxtDescription.Text = _currentAccommodation.Description ?? "";
             TxtPhoto.Text = _currentAccommodation.Photo ?? "/res/default_hotel.png";
         }
@@ -43,7 +42,6 @@ public partial class AddEditAccommodationPage : Page
         {
             TxtTitle.Text = "ДОБАВЛЕНИЕ НОВОГО ОБЪЕКТА РАЗМЕЩЕНИЯ";
             TxtPhoto.Text = "/res/hotel1.png";
-            TxtRating.Text = "4.8";
             TxtRooms.Text = "20";
             TxtCapacity.Text = "45";
             TxtPrice.Text = "5000";
@@ -112,12 +110,6 @@ public partial class AddEditAccommodationPage : Page
             return;
         }
 
-        decimal? rating = null;
-        if (decimal.TryParse(TxtRating.Text.Trim().Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal r))
-        {
-            rating = Math.Clamp(r, 1.0m, 5.0m);
-        }
-
         try
         {
             using var db = new BookingDbContext();
@@ -133,7 +125,6 @@ public partial class AddEditAccommodationPage : Page
                     Rooms = rooms,
                     Capacity = capacity,
                     PricePerNight = price,
-                    Rating = rating,
                     Description = description,
                     Photo = string.IsNullOrWhiteSpace(photo) ? "/res/default_hotel.png" : photo
                 };
@@ -154,7 +145,6 @@ public partial class AddEditAccommodationPage : Page
                     existing.Rooms = rooms;
                     existing.Capacity = capacity;
                     existing.PricePerNight = price;
-                    existing.Rating = rating;
                     existing.Description = description;
                     existing.Photo = string.IsNullOrWhiteSpace(photo) ? "/res/default_hotel.png" : photo;
 
