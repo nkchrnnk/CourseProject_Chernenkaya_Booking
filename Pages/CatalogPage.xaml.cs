@@ -75,6 +75,7 @@ public partial class CatalogPage : Page
                 .Include(a => a.City)
                 .Include(a => a.Type)
                 .Include(a => a.RoomsNavigation)
+                .Include(a => a.Reviews)
                 .AsNoTracking()
                 .ToList();
 
@@ -194,6 +195,38 @@ public partial class CatalogPage : Page
     private void BtnAdminPanel_Click(object sender, RoutedEventArgs e)
     {
         NavigationService.Navigate(new AdminHubPage());
+    }
+
+    /// <summary>
+    /// Открытие окна отзывов клиентов по выбранному объекту размещения
+    /// </summary>
+    private void BtnReviews_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.DataContext is Accommodation acc)
+        {
+            OpenReviewsForAccommodation(acc);
+        }
+    }
+
+    /// <summary>
+    /// Открытие окна отзывов при клике по значку рейтинга на карточке
+    /// </summary>
+    private void RatingBadge_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (sender is FrameworkElement el && el.DataContext is Accommodation acc)
+        {
+            OpenReviewsForAccommodation(acc);
+        }
+    }
+
+    private void OpenReviewsForAccommodation(Accommodation acc)
+    {
+        var reviewsWindow = new ReviewsWindow(acc);
+        reviewsWindow.ShowDialog();
+        if (reviewsWindow.ReviewsChanged)
+        {
+            RefreshCatalog();
+        }
     }
 
     /// <summary>

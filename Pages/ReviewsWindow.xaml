@@ -1,0 +1,181 @@
+<Window x:Class="UP01_Chernenkaya_Book.Pages.ReviewsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Отзывы и рейтинг объекта"
+        Height="680" Width="640"
+        MinHeight="540" MinWidth="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundColor}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Шапка: название объекта и рассчитанный средний рейтинг -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceColor}"
+                BorderBrush="{DynamicResource BorderBrushColor}"
+                BorderThickness="1" CornerRadius="10"
+                Padding="16,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock x:Name="TxtHotelName" Text="Название отеля"
+                               FontSize="17" FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryDarkColor}"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="TxtHotelLocation" Text="Город, адрес"
+                               FontSize="12" Foreground="{DynamicResource MutedTextColor}"
+                               Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="{DynamicResource BackgroundColor}"
+                        BorderBrush="{DynamicResource BorderBrushColor}"
+                        BorderThickness="1" CornerRadius="8" Padding="12,8"
+                        VerticalAlignment="Center">
+                    <StackPanel HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="★ " FontSize="20" FontWeight="Bold" Foreground="#F59E0B" VerticalAlignment="Center" />
+                            <TextBlock x:Name="TxtAverageRating" Text="—" FontSize="20" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextColor}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="TxtReviewsCount" Text="0 отзывов" FontSize="11"
+                                   Foreground="{DynamicResource MutedTextColor}" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Список отзывов других клиентов -->
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceColor}"
+                BorderBrush="{DynamicResource BorderBrushColor}"
+                BorderThickness="1" CornerRadius="10"
+                Padding="14,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Отзывы клиентов" FontSize="14" FontWeight="Bold"
+                           Foreground="{DynamicResource TextColor}" Margin="0,0,0,10" />
+
+                <TextBlock x:Name="TxtEmptyReviews" Grid.Row="1"
+                           Text="Отзывов пока нет. Станьте первым, кто поделится впечатлением об этом объекте!"
+                           FontSize="13" FontStyle="Italic" Foreground="{DynamicResource MutedTextColor}"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextAlignment="Center" Margin="20" Visibility="Collapsed" />
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="IcReviews">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BackgroundColor}"
+                                        BorderBrush="{DynamicResource BorderBrushColor}"
+                                        BorderThickness="1" CornerRadius="8"
+                                        Padding="12,10" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid Grid.Row="0" Margin="0,0,0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{Binding AuthorName}" FontWeight="Bold" FontSize="13"
+                                                           Foreground="{DynamicResource TextColor}" />
+                                                <TextBlock Text="{Binding DateText}" FontSize="11"
+                                                           Foreground="{DynamicResource MutedTextColor}" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding StarsText}" FontSize="14" FontWeight="Bold"
+                                                           Foreground="#F59E0B" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <Button Content="🗑" Width="26" Height="24" MinWidth="0" Padding="0" Margin="0"
+                                                        FontSize="11" Background="{DynamicResource DangerColor}" Foreground="#FFFFFF"
+                                                        ToolTip="Удалить отзыв"
+                                                        Visibility="{Binding DeleteVisibility}"
+                                                        Click="BtnDeleteReview_Click" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <TextBlock Grid.Row="1" Text="{Binding Comment}" TextWrapping="Wrap"
+                                                   FontSize="12.5" Foreground="{DynamicResource TextColor}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Блок добавления своего отзыва -->
+        <Border Grid.Row="2" Background="{DynamicResource SurfaceColor}"
+                BorderBrush="{DynamicResource BorderBrushColor}"
+                BorderThickness="1" CornerRadius="10"
+                Padding="14,12">
+            <StackPanel>
+                <TextBlock Text="Оставить свой отзыв" FontSize="14" FontWeight="Bold"
+                           Foreground="{DynamicResource TextColor}" Margin="0,0,0,8" />
+
+                <!-- Сообщение для неавторизованных пользователей -->
+                <TextBlock x:Name="TxtAuthHint"
+                           Text="Чтобы оставить отзыв и поставить оценку, пожалуйста, войдите в систему."
+                           FontSize="12.5" Foreground="{DynamicResource MutedTextColor}"
+                           TextWrapping="Wrap" Visibility="Collapsed" />
+
+                <!-- Форма отзыва для авторизованных пользователей -->
+                <StackPanel x:Name="PanelAddReview">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                        <TextBlock Text="Ваша оценка:" VerticalAlignment="Center" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextColor}" Margin="0,0,10,0" />
+
+                        <Button x:Name="BtnStar1" Content="★" Width="32" Height="30" MinWidth="0" Padding="0" Margin="0,0,4,0" FontSize="16" Click="BtnStar_Click" Tag="1" />
+                        <Button x:Name="BtnStar2" Content="★" Width="32" Height="30" MinWidth="0" Padding="0" Margin="0,0,4,0" FontSize="16" Click="BtnStar_Click" Tag="2" />
+                        <Button x:Name="BtnStar3" Content="★" Width="32" Height="30" MinWidth="0" Padding="0" Margin="0,0,4,0" FontSize="16" Click="BtnStar_Click" Tag="3" />
+                        <Button x:Name="BtnStar4" Content="★" Width="32" Height="30" MinWidth="0" Padding="0" Margin="0,0,4,0" FontSize="16" Click="BtnStar_Click" Tag="4" />
+                        <Button x:Name="BtnStar5" Content="★" Width="32" Height="30" MinWidth="0" Padding="0" Margin="0,0,10,0" FontSize="16" Click="BtnStar_Click" Tag="5" />
+
+                        <TextBlock x:Name="TxtSelectedRating" Text="5 из 5" VerticalAlignment="Center"
+                                   FontWeight="Bold" Foreground="{DynamicResource PrimaryDarkColor}" />
+                    </StackPanel>
+
+                    <TextBox x:Name="TxtComment" Height="64" TextWrapping="Wrap" AcceptsReturn="True"
+                             VerticalContentAlignment="Top" Padding="8,6" Margin="0,0,0,10"
+                             ToolTip="Поделитесь впечатлениями о номере, сервисе и расположении" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="1" Content="Закрыть" Height="34" MinWidth="0" Width="100" Margin="0,0,8,0"
+                                Background="{DynamicResource SurfaceColor}"
+                                Foreground="{DynamicResource TextColor}"
+                                BorderBrush="{DynamicResource BorderBrushColor}" BorderThickness="1"
+                                Click="BtnClose_Click" />
+
+                        <Button Grid.Column="2" Content="Опубликовать отзыв" Height="34" MinWidth="0" Width="165" Margin="0"
+                                Click="BtnSubmitReview_Click" />
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

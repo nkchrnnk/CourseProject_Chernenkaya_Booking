@@ -105,7 +105,7 @@
                 </ListView.ItemsPanel>
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="340" Height="415" Margin="10"
+                        <Border Width="358" Height="415" Margin="10"
                                 Background="{DynamicResource SurfaceColor}"
                                 BorderBrush="{DynamicResource BorderBrushColor}"
                                 BorderThickness="1" CornerRadius="10">
@@ -116,7 +116,7 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="180" />
                                     <RowDefinition Height="*" />
-                                    <RowDefinition Height="50" />
+                                    <RowDefinition Height="52" />
                                 </Grid.RowDefinitions>
 
                                 <Border Grid.Row="0" CornerRadius="10,10,0,0" ClipToBounds="True">
@@ -125,10 +125,13 @@
                                 </Border>
 
                                 <Border Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" 
-                                        Background="#CC111625" CornerRadius="6" Margin="10" Padding="8,4">
+                                        Background="#CC111625" CornerRadius="6" Margin="10" Padding="8,4"
+                                        Cursor="Hand" MouseLeftButtonUp="RatingBadge_MouseLeftButtonUp"
+                                        ToolTip="Нажмите, чтобы посмотреть отзывы клиентов">
                                     <TextBlock Foreground="#FFD700" FontWeight="Bold" FontSize="13">
                                         <Run Text="★" />
-                                        <Run Text="{Binding Rating, StringFormat=' {0:F1}'}" Foreground="#FFFFFF" />
+                                        <Run Text="{Binding Rating, StringFormat=' {0:F1}', TargetNullValue=' —', Mode=OneWay}" Foreground="#FFFFFF" />
+                                        <Run Text="{Binding ReviewsCount, StringFormat=' ({0})', Mode=OneWay}" Foreground="#CBD5E1" FontSize="11.5" FontWeight="Normal" />
                                     </TextBlock>
                                 </Border>
 
@@ -176,9 +179,19 @@
                                             </TextBlock>
                                         </StackPanel>
 
-                                        <Button Grid.Column="1" Content="Забронировать" 
-                                                Height="32" MinWidth="110" Margin="0" FontSize="11"
-                                                Click="BtnBook_Click" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Content="💬 Отзывы" 
+                                                    Height="32" MinWidth="0" Width="88" Padding="6,4" Margin="0,0,6,0" FontSize="11"
+                                                    Background="{DynamicResource SurfaceColor}"
+                                                    Foreground="{DynamicResource TextColor}"
+                                                    BorderBrush="{DynamicResource BorderBrushColor}" BorderThickness="1"
+                                                    ToolTip="Просмотр отзывов клиентов и добавление отзыва"
+                                                    Click="BtnReviews_Click" />
+
+                                            <Button Content="Забронировать" 
+                                                    Height="32" MinWidth="0" Width="108" Padding="6,4" Margin="0" FontSize="11"
+                                                    Click="BtnBook_Click" />
+                                        </StackPanel>
                                     </Grid>
                                 </Border>
                             </Grid>

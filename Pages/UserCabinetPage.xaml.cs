@@ -206,6 +206,20 @@ public partial class UserCabinetPage : Page
     }
 
     /// <summary>
+    /// Открытие окна отзывов по объекту из выбранного бронирования
+    /// </summary>
+    /// <param name="sender">Кнопка «★»</param>
+    /// <param name="e">Параметры события</param>
+    private void BtnReviewBooking_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.DataContext is UserBookingItem item && item.Room?.Accommodation != null)
+        {
+            var reviewsWnd = new ReviewsWindow(item.Room.Accommodation);
+            reviewsWnd.ShowDialog();
+        }
+    }
+
+    /// <summary>
     /// Отмена заявки на бронирование
     /// </summary>
     /// <param name="sender">Кнопка «Отменить»</param>

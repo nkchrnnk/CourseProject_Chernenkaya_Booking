@@ -167,15 +167,15 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn Header="Действия" Width="180" MinWidth="175">
+                    <DataGridTemplateColumn Header="Действия" Width="220" MinWidth="215">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" Margin="2,4" HorizontalAlignment="Center">
-                                    <Button Content="💳 Оплатить" Height="28" Width="76" Margin="0,0,4,0"
+                                    <Button Content="💳 Оплатить" Height="28" MinWidth="0" Width="78" Margin="0,0,4,0" Padding="4,2"
                                             FontSize="10.5" IsEnabled="{Binding CanPay}"
                                             Click="BtnPayBooking_Click" />
 
-                                    <Button Content="📄 Счет" Height="28" Width="52" Margin="0,0,4,0"
+                                    <Button Content="📄 Счет" Height="28" MinWidth="0" Width="54" Margin="0,0,4,0" Padding="4,2"
                                             FontSize="10.5"
                                             Background="{DynamicResource SurfaceColor}"
                                             Foreground="{DynamicResource TextColor}"
@@ -183,7 +183,12 @@
                                             BorderThickness="1"
                                             Click="BtnViewBill_Click" />
 
-                                    <Button Content="✕" Height="28" Width="26"
+                                    <Button Content="★" Height="28" MinWidth="0" Width="28" Margin="0,0,4,0" Padding="0"
+                                            FontSize="12" Background="#F59E0B" Foreground="#FFFFFF"
+                                            ToolTip="Отзывы и оценка объекта"
+                                            Click="BtnReviewBooking_Click" />
+
+                                    <Button Content="✕" Height="28" MinWidth="0" Width="28" Margin="0" Padding="0"
                                             FontSize="11" Background="{DynamicResource DangerColor}"
                                             ToolTip="Отменить заявку на бронирование"
                                             IsEnabled="{Binding CanCancel}"
