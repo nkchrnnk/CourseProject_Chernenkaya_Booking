@@ -57,6 +57,25 @@ public partial class BookingsTabPage : Page
         try
         {
             using var db = new BookingDbContext();
+
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var completedStatus = db.BookingStatuses.FirstOrDefault(s => s.StatusName == "Завершено");
+            if (completedStatus != null)
+            {
+                var expired = db.Bookings
+                    .Include(b => b.Status)
+                    .Where(b => b.CheckOut < today
+                                && b.Status.StatusName != "Завершено"
+                                && b.Status.StatusName != "Отменено")
+                    .ToList();
+                if (expired.Any())
+                {
+                    foreach (var b in expired)
+                        b.StatusId = completedStatus.StatusId;
+                    db.SaveChanges();
+                }
+            }
+
             _allBookings = db.Bookings
                 .Include(b => b.User)
                 .Include(b => b.Room).ThenInclude(r => r.Accommodation)

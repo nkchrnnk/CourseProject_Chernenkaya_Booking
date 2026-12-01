@@ -95,6 +95,24 @@ public partial class UserCabinetPage : Page
             using var db = new BookingDbContext();
             int currentUserId = SessionContext.ActiveUser.UserId;
 
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var completedStatus = db.BookingStatuses.FirstOrDefault(s => s.StatusName == "Завершено");
+            if (completedStatus != null)
+            {
+                var expired = db.Bookings
+                    .Include(b => b.Status)
+                    .Where(b => b.CheckOut < today
+                                && b.Status.StatusName != "Завершено"
+                                && b.Status.StatusName != "Отменено")
+                    .ToList();
+                if (expired.Any())
+                {
+                    foreach (var b in expired)
+                        b.StatusId = completedStatus.StatusId;
+                    db.SaveChanges();
+                }
+            }
+
             var bookings = db.Bookings
                 .Where(b => b.UserId == currentUserId)
                 .Include(b => b.Room).ThenInclude(r => r.Accommodation).ThenInclude(a => a.City)
